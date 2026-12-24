@@ -10,7 +10,7 @@ const connect = (port) => new Promise((ok) => { let s; try { s = new WebSocket('
 export async function reach(port, name) {
   if (H.bridge.platform !== 'win32') return { code: 'os', detail: '' };
   let ws = await connect(port); if (ws) return { ws }; if (blocked) return { code: 'old', detail: '' };
-  const id = decodeURIComponent(new URL('.', import.meta.url).pathname.split('/').filter(Boolean).pop() || 'diffuser-vjing'), exe = [await H.bridge.dataDir(), 'plugins', id, 'native', name].join('\\');
+  const id = decodeURIComponent(new URL('..', import.meta.url).pathname.split('/').filter(Boolean).pop() || 'diffuser-vjing'), exe = [await H.bridge.dataDir(), 'plugins', id, 'native', name].join('\\');
   if (!(await H.bridge.exists(exe))) return { code: 'nofile', detail: exe };
   const why = await H.bridge.openPath(exe); if (why) return { code: 'start', detail: why };
   for (let i = 0; i < 40 && !ws; i++) { await wait(250); ws = await connect(port); }

@@ -13,7 +13,7 @@ export function allow() { try { localStorage.setItem(OK, '1'); } catch { /* aske
 export function retryDepth() { frame?.remove(); port?.close(); frame = port = null; for (const c of cuts) c.reset(); set('off', { why: '', chip: '' }); }
 function start() {
   if (AI.state !== 'off' && AI.state !== 'ask') return; if (!allowed()) { if (AI.state !== 'ask') set('ask'); return; } set('loading');
-  const f = frame = document.createElement('iframe'); f.src = new URL('./depth/index.html', import.meta.url).href; f.style.cssText = 'position:fixed;width:2px;height:2px;left:0;bottom:0;opacity:0;pointer-events:none;border:0'; f.tabIndex = -1;
+  const f = frame = document.createElement('iframe'); f.src = new URL('../depth/index.html', import.meta.url).href; f.style.cssText = 'position:fixed;width:2px;height:2px;left:0;bottom:0;opacity:0;pointer-events:none;border:0'; f.tabIndex = -1;
   const hear = (e) => { if (f !== frame) { removeEventListener('message', hear); return; } if (e.source !== f.contentWindow) return; if (e.data?.depth === 'broken') set('error', { why: e.data.why }); if (e.data?.depth !== 'here') return; const c = new MessageChannel(); port = c.port1; port.onmessage = answer; f.contentWindow.postMessage({ depth: 'port', force: !!window.__vjForceGpu }, '*', [c.port2]); };
   addEventListener('message', hear); document.body.append(f);
 }

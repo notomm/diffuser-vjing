@@ -98,6 +98,8 @@ Press <kbd>F1</kbd> there for the manual, or hover over any control and choose *
 
 ## For developers
 
+The code is in [`src/`](src).
+
 | File | For |
 |---|---|
 | `host.js` | The only file that imports Diffuser's internal modules. It checks them at start and stops with a message if they changed. That is also why the plug-in is GPL |
@@ -112,7 +114,7 @@ Press <kbd>F1</kbd> there for the manual, or hover over any control and choose *
 | `i18n*.js` | The words, in English and Italian |
 
 - Install the folder with *Preferences ▸ Plug-ins ▸ Install*. Installing copies it, so install again after a change.
-- The manual is [`docs/manual.html`](docs/manual.html), with its pictures in `docs/img`. `docs.js` shows it in Diffuser's own manual window.
+- The manual is [`docs/manual.html`](docs/manual.html), with its pictures in `docs/img`. `src/docs.js` shows it in Diffuser's own manual window.
 - How plug-ins work: [docs/PLUGINS.md](https://github.com/notomm/kitchen-suite/blob/main/docs/PLUGINS.md) in kitchen-suite.
 
 ## License
