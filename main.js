@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Tommaso Monaco and the Kitchen Suite contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 // VJing for Diffuser: a workspace for live visuals. Editor only: nothing here is exported (docs/PLUGINS.md).
+import { setupDocs } from './docs.js';
 import { H, loadHost } from './host.js';
 import { T } from './i18n.js';
 import { exposeBridges, KNOWN, probe, getBridge, toggleOutput, outputOn } from './bridges.js';
@@ -197,6 +198,8 @@ export async function activate(api) {
   H.bus.on('vj-open-node', (id) => { H.panels.showPanel(panelId('graph')); openNode(id); });
   const live = panel('live', T('p_live'), 'image', 'right', drawLive, ['doc', 'sel', 'anim', 'vp-state', 'vj-media', 'vj-bridges']);
   const out = panel('out', T('p_out'), 'monitor', 'right', drawOutput, ['doc', 'vp-state', 'vj-out', 'vj-bridges']);
+  for (const [p, c] of [['graph', 'graph'], ['clips', 'clips'], ['live', 'live'], ['out', 'output']]) { const x = H.panels.PANELS[panelId(p)]; if (x) x.doc = 'diffuser-vjing:' + c; }   // "Open in docs" in the tooltips of each panel
+  const docs = setupDocs({ id: 'diffuser-vjing', title: T('manual'), host: T('host_manual'), hostDoc: 'welcome', open: (c) => H.load('app.js').then((m) => m.openDocs(c)), active: () => H.panels.activeWorkspace() === 'vjing' }); H.bus.on('vj-docs', docs);
   startLayers();
   let shading = null;   // live media shows in Material shading
   H.bus.on('workspace', (w) => {
@@ -206,5 +209,5 @@ export async function activate(api) {
   let asked = false; H.bus.on('vj-media', () => { if (AI.state === 'ask' && !asked) { asked = true; askDepth(); } });   // the first Depth or Liquid metal node: nothing starts before a yes
   let t0 = performance.now(); const count = () => { const v = document.querySelectorAll('.vj-tc'); if (v.length) { const x = timecode().text; for (const c of v) if (c.textContent !== x) c.textContent = x; } requestAnimationFrame(count); }; count();
   setInterval(() => { const t = performance.now(); fps = Math.round(made * 1000 / (t - t0)); made = 0; t0 = t; const e = document.querySelector('.vj-fps'), c = H.vp.getRenderer().domElement; if (e) e.textContent = T('fps', { fps, w: c.width, h: c.height }); }, 1000);
-  api.addMenuItem(T('m_open'), () => H.panels.switchWorkspace('vjing')); api.addMenuItem(T('m_clips'), () => { H.panels.switchWorkspace('vjing'); H.panels.showPanel(panelId('clips')); }); api.addMenuItem(T('m_plane'), () => newLayer('off')); api.addMenuItem(T('m_bill'), () => newLayer('full')); api.addMenuItem(T('m_demo'), () => { H.panels.switchWorkspace('vjing'); templates[0].run(); });
+  api.addMenuItem(T('manual'), () => docs()); api.addMenuItem(T('m_open'), () => H.panels.switchWorkspace('vjing')); api.addMenuItem(T('m_clips'), () => { H.panels.switchWorkspace('vjing'); H.panels.showPanel(panelId('clips')); }); api.addMenuItem(T('m_plane'), () => newLayer('off')); api.addMenuItem(T('m_bill'), () => newLayer('full')); api.addMenuItem(T('m_demo'), () => { H.panels.switchWorkspace('vjing'); templates[0].run(); });
 }

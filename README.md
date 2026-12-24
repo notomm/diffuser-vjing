@@ -1,110 +1,124 @@
-# VJing: live visuals for Diffuser
+<div align="center">
 
-Adds a **VJing** workspace to Diffuser: a clip launcher that sends to projectors, a node graph where every node shows what it makes, its own 3D viewport, live media on materials, NVIDIA background removal and program output. English and Italian. GPL-3.0-or-later.
+<img src="docs/img/icon.png" width="104" alt="Diffuser">
 
-**Install:** Preferences ▸ Plug-ins ▸ Install (this folder or `diffuser-vjing.zip`), turn it on, reload Diffuser, open the **VJing** tab. Installing copies the folder, so install again after changing it. Webcam, microphone and NVIDIA need Diffuser 1.0.0-beta.5 or newer.
+# VJing
 
-> **This plug-in installs an AI model:** Depth Anything V2 Small, for seeing depth in ordinary video. With its runtime it takes about 75 MB in the plug-in's folder (`depth/`). It runs only on your computer, sends nothing anywhere, and starts only after you say yes the first time a node needs it.
+**Live visuals, inside Diffuser.**<br>
+A clip launcher, a node graph, projectors and effects that follow the music.
 
-## Clips
+[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0--or--later-b257bc?style=flat-square)](LICENSE)
+![Version](https://img.shields.io/badge/version-1.0.0-b257bc?style=flat-square)
+![For Diffuser](https://img.shields.io/badge/for-Diffuser%201.0.0--beta.2%20or%20newer-555?style=flat-square)
+![Languages](https://img.shields.io/badge/languages-English%20·%20Italiano-555?style=flat-square)
 
-The **Clips** tab works like Resolume Arena. Rows are layers (higher ones cover lower ones), squares are clips, and one clip per layer plays.
+<a href="docs/VJing%20Manual.pdf"><img src="https://img.shields.io/badge/Read-the%20manual-b257bc?style=for-the-badge" alt="Read the manual"></a>
+&nbsp;
+<a href="https://github.com/notomm/kitchen-suite"><img src="https://img.shields.io/badge/Get-Kitchen%20Suite-333?style=for-the-badge" alt="Get Kitchen Suite"></a>
 
-| To | Do |
-|---|---|
-| Add clips | Drop videos or pictures on the grid, press the + in a square, or drag from Sources. **Fill with examples** needs no files |
-| Play | Click the picture. Click a column number, or press 1-9, for the whole column; 0 stops everything |
-| Select without playing | Click the name. Drag the name to move the clip, with Ctrl to copy |
-| Stop, hide, solo a layer | X, B, S on the layer |
-| Start in time | Choose **Start** ▸ Next beat or Next bar. The clip blinks until then. Alt-click starts at once |
-| Fit a movie to the music | Clip ▸ **Lasts** ▸ 4, 8, 16… beats |
-| Make a number move | The wave button beside it: beat, back and forth, sound… |
-| Add an effect | Drag it onto a clip or a layer, or press **Add effect**. The Show tab has effects for everything |
-| Let it run | Layer ▸ **Autopilot** |
+<br>
 
-A column stops the layers that have nothing in it, unless the layer ignores columns. Generated clips and pictures from the Live graph are clips too, and the graph's **Clips** node gives the whole show back to the graph, to put on 3D objects for example. What is playing is not saved and is not an undo step.
+<img src="docs/img/hero.jpg" alt="The live graph with its 3D viewport">
+
+</div>
+
+<br>
+
+> [!NOTE]
+> An official plug-in for **Diffuser**, part of [Kitchen Suite](https://github.com/notomm/kitchen-suite): free, open tools for making
+> games. The suite is in open beta, so expect rough edges and please [tell us what breaks](https://github.com/notomm/diffuser-vjing/issues).
+
+> [!IMPORTANT]
+> **This plug-in installs an AI model**, Depth Anything V2 Small, for seeing depth in ordinary video. With its runtime it takes about
+> 75 MB. It runs only on your computer, sends nothing anywhere, and starts only after you say yes the first time a node needs it.
+
+## What it does
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Clips
+Rows of layers, columns of clips. Play them with the mouse or the number keys, in time with the beat, with transitions, effects and autopilot. *Fill with examples* needs no files.
+</td>
+<td width="50%" valign="top">
 
 ### Projectors
+Send the show to up to 8 screens, cut it into slices and bend each one onto a wall. With a test card and soft edges.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/img/clips.jpg" alt="Clips"></td>
+<td width="50%" valign="top"><img src="docs/img/screens.jpg" alt="Projectors"></td>
+</tr>
+</table>
+<table>
+<tr>
+<td width="50%" valign="top">
 
-In Windows, set the projector to **Extend** (Windows + P). Open **Screens**, choose it under Display and press **Go live**. Esc on the projector stops it.
+### Live graph
+Every node shows what it makes. LFOs, beat, sound, more than 30 picture effects, and 3D with its own viewport.
+</td>
+<td width="50%" valign="top">
 
-- **Input** chooses the part of the picture a slice takes; **Output** bends the slice into place by its corners. A slice can show the whole show, one layer, or a picture of the graph.
-- **Test card** shows a grid to line things up, **Which is which?** numbers the displays, **Soft edges** blend overlapping projectors.
-- Each screen gets up to 1920 × 1200; a larger display enlarges that. Up to 8 screens.
+### Program output
+Full screen, pop-out picture, blackout, freeze and show timecode.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/img/graph.jpg" alt="Live graph"></td>
+<td width="50%" valign="top"><img src="docs/img/output.jpg" alt="Program output"></td>
+</tr>
+</table>
 
-A page can't open windows in Diffuser, so `native/vj-output.exe` does. Like the NVIDIA helper below, it starts when needed, talks only to Diffuser on this computer (`127.0.0.1:47289`), closes with it, and is not signed.
+- **Live material:** a movie or webcam on any mesh of your Diffuser scene, trimmed to the timeline.
+- **Remove the background** of a webcam or movie with NVIDIA, on RTX cards.
+- **Liquid metal:** gold, chrome or paint pours over a person and follows how they move.
 
-Not there: DXV, HAP and ProRes movies (convert to H.264 or VP9), MIDI, OSC and DMX control, playing backwards, and mesh warping.
+## What it needs
 
-## The graph
-
-Start from a template, or press **Tab** and type. Names from TouchDesigner work too: "constant", "composite", "speed", "instancing"…
-
-| Colour | Carries | Nodes |
-|---|---|---|
-| Green | numbers | LFO, Beat, Audio, Step sequencer, Envelope, Wander, Spring, Formula, Button, Key, Gamepad… |
-| Violet | pictures | MediaTexture, Image, Text, Noise, Gradient, Pattern, Cells, Spectrum, Film grain, and 30 more effects |
-| Blue | 3D | 3D shape (also with PBR materials), Scene object, Material, Copies, Bend, Light, Camera, **3D Viewport** |
-| Orange | outputs | Layer, Place in scene, Program, Scene movement, Scene light |
-
-| To | Do |
+| For | You need |
 |---|---|
-| Add a node | Tab, double-click or right-click the background, or drop a wire on empty space |
-| Connect | Drag to a connector, or just onto a node: it finds the right input |
-| Make a number move | Select the node and press the wave button beside the number: LFO, Beat, Audio… The two fields below set how far it moves |
-| Put an effect between two nodes | Drop it on the wire. Deleting it joins the wire again |
-| Select several | Shift-click, or Shift-drag a box. Ctrl+C, V, D, A and Delete work as usual |
-| Others | F frames, B bypasses, the eye shows a picture behind the graph |
+| Clips and graph | Diffuser on Windows, macOS or Linux |
+| Webcam and microphone | Diffuser 1.0.0-beta.5 or newer |
+| Projector output | Windows, and Diffuser 1.0.0-beta.5 or newer |
+| Background removal | Windows, an RTX card and the [NVIDIA Video Effects SDK](https://www.nvidia.com/en-us/geforce/broadcasting/broadcast-sdk/resources/) |
+| Depth and liquid metal | A graphics card with WebGPU |
 
-**3D Viewport node:** drag to orbit, right-drag to pan, scroll to zoom, click to select, G / R / S for the handles, F to frame. Its buttons switch between Edit and **Preview** (only the finished picture), look through the current camera, and turn the background off. Drop a material from Diffuser's Material Library on an object. It shows the 3D wired into it and, with the globe button, your whole Diffuser scene: objects moved there move in Diffuser. Its picture goes on to other nodes. **Place in scene** shows graph 3D in Diffuser's own viewport (not in Rendered shading).
+It is for playing live: exports to Godot, Unreal and Blender leave the live parts out. HAP, DXV and ProRes movies don't play, and there
+is no MIDI, OSC or DMX control yet.
 
-## NVIDIA background removal
+## Install
 
-Use the **Remove background** node, or the switch on any movie or webcam. It needs Windows, an RTX card and the [NVIDIA Video Effects SDK](https://www.nvidia.com/en-us/geforce/broadcasting/broadcast-sdk/resources/) in the version for your card. There is nothing else to set up.
+1. In Diffuser open **Preferences ▸ Plug-ins** and pick **VJing** from *Official plug-ins*. You can also install `diffuser-vjing.zip` there.
+2. Switch it on and reload Diffuser.
+3. Open the **VJing** tab.
 
-A page can't load the SDK's DLLs, so `native/vj-nvidia.exe` does. The plug-in starts it when it is first needed and it closes by itself a few seconds after Diffuser. It talks only to Diffuser, only on this computer (`127.0.0.1:47288`), and contains no NVIDIA code. Its source and build command are beside it. It is not signed, so an antivirus may ask about it.
-
-## Depth and liquid metal
-
-- **Depth (AI)** turns any video into a depth map: white is near, black is far. Take **Picture** from the same node too, so that both show the same moment.
-- **Liquid metal** pours gold, chrome, copper, oil or paint over a person and covers them over time. Connect a cutout (Remove background) and it finds the depth by itself. The liquid runs along the body, follows it when it moves, and creeps on until everything is covered. **Start again** wired to a Button pours again. It is also an effect for clips.
-- Templates ▸ **Liquid gold** sets it all up with your webcam.
-- The AI needs a graphics card with WebGPU. On the processor it works but is far too slow for live video; the node says which one it uses.
-
-## Speed
-
-- **The graphics chip matters most.** Laptops often have two, and Windows can put Diffuser on the small one. A **Slow graphics chip** button then appears above the graph; Program output ▸ Performance shows which chip draws. The button asks first, then changes the Windows setting for Diffuser only (the one in Settings ▸ System ▸ Display ▸ Graphics). Restart Diffuser afterwards. **Let Windows choose the chip** undoes it.
-- The size in the graph's toolbar is the size of its pictures. Bigger videos and webcams are made smaller to fit (never below 720 lines).
-- **Fast viewport** (Program output ▸ Performance) leaves out glow, fog, ambient occlusion, reflections and depth of field.
-- The show runs at up to 60 pictures a second, and a node whose picture didn't change isn't drawn again. When the computer can't keep up, the small previews slow down first.
-
-## Live material and program output
-
-- **Live material:** Movie File, Webcam or NDI on the selected mesh, with In/Out trim, keys, blend and billboard. **Trim to timeline** makes In-Out as long as the timeline; **Timeline to trim** does the opposite.
-- **Program output:** full screen, pop-out picture, clean feed, blackout, freeze and show timecode (HH:MM:SS:FF, 23.976 to 60 fps, 29.97 drop-frame). It does not read or send LTC or MIDI timecode.
-- Live media shows in every shading except Wireframe. In **Rendered** shading the scene is drawn in real time while something is live, because path tracing can't follow a moving picture. Movies and pictures are linked by path, not copied into the `.dfsr`.
-- Movies: H.264 (MP4), VP8/VP9/AV1 (WebM). HAP and ProRes do not play.
-- **Exports:** none of this is exported. Godot, Unreal and Blender get each mesh with its ordinary material.
-
-**NDI, Spout and Syphon** still need a separate bridge, which is not included. Bridges register through `window.kitchenVJ.register({…})`; the contract is at the top of `bridges.js`. Until then, reach Resolume Arena by capturing the full screen or pop-out picture.
+Press <kbd>F1</kbd> there for the manual, or hover over any control and choose **Open in docs ›**.
 
 ## For developers
 
 | File | For |
 |---|---|
-| `host.js` | The only file that imports Diffuser's internal modules. It checks them at start and stops with a message if they changed; that is also why the plug-in is GPL (`PLUGIN-EXCEPTION.md` in kitchen-suite) |
-| `graph.js`, `nodes2d.js`, `nodes3d.js` | Node types and evaluation. A new node is one entry in `TYPES`, plus `n_`, `d_` and `f_` words in `i18n2.js` |
-| `gpu.js` | Shaders. Uniforms have the names of the node's fields. `run()` skips a pass whose inputs didn't change, so a shader that moves needs a uniform that does; call `touch()` after drawing into a picture any other way |
-| `geo3d.js`, `view3d.js` | 3D items, and the 3D Viewport node |
+| `host.js` | The only file that imports Diffuser's internal modules. It checks them at start and stops with a message if they changed. That is also why the plug-in is GPL |
+| `graph.js`, `nodes2d.js`, `nodes3d.js`, `graphui.js` | Node types, evaluation and the node editor. A new node is one entry in `TYPES`, plus its `n_`, `d_` and `f_` words in `i18n2.js` |
+| `gpu.js` | Shaders. Uniforms have the names of the node's fields. `run()` skips a pass whose inputs didn't change; call `touch()` after drawing into a picture any other way |
+| `geo3d.js`, `view3d.js` | 3D items and the 3D Viewport node |
 | `show.js`, `showui.js` | The clip launcher: engine and panel |
 | `output.js`, `screens.js` | Projector output, slices and the Screens page |
-| `nvidia.js` | Background removal |
-| `depth.js`, `depth/` | The depth AI: a small page of its own with ONNX Runtime Web and the model, because Diffuser's page does not allow WebAssembly |
-| `liquid.js` | Liquid metal: shape, motion, flow and light, all in shaders |
-| `pickers.js` | Choosers for PBR materials and installed fonts |
-| `chip.js` | Which graphics chip draws, and the Windows setting for it |
-| `native.js`, `native/` | The two Windows helper programs and how they are started |
-| `graphui.js` | The node editor |
-| `i18n.js`, `i18n2.js`, `i18n3.js`, `i18n4.js` | The words, in English and Italian |
+| `nvidia.js`, `depth.js`, `depth/`, `liquid.js` | Background removal, the depth AI and liquid metal |
+| `bridges.js` | The contract for NDI, Spout and Syphon bridges: `window.kitchenVJ.register({…})` |
+| `native/` | The two Windows helper programs with their source. [How to build them](native/build.md). They talk only to Diffuser on this computer (`127.0.0.1`) and are not signed |
+| `i18n*.js` | The words, in English and Italian |
 
-To publish: put this folder in its own repository (`plugin.json` says `notomm/kitchen-plugin-diffuser-vjing`), attach the zip to a release, and add an entry to `plugins-registry.json` (docs/PLUGINS.md).
+- Install the folder with *Preferences ▸ Plug-ins ▸ Install*. Installing copies it, so install again after a change.
+- The manual is [`docs/manual.html`](docs/manual.html), with its pictures in `docs/img`. `docs.js` shows it in Diffuser's own manual window.
+- How plug-ins work: [docs/PLUGINS.md](https://github.com/notomm/kitchen-suite/blob/main/docs/PLUGINS.md) in kitchen-suite.
+
+## License
+
+VJing is free software under the [GNU General Public License v3.0 or later](LICENSE).
+Depth Anything V2 Small is Apache 2.0 and ONNX Runtime Web is MIT: see the licence files in [`depth/`](depth).
+The helper programs contain no NVIDIA code.
+
+<p align="center"><sub>Made by the Kitchen Suite contributors.</sub></p>

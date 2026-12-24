@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Tommaso Monaco and the Kitchen Suite contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 export const en4 = {
+  manual: 'VJing manual', manual_tip: 'VJing manual (F1)', host_manual: 'Diffuser manual',
   t_gold: 'Liquid gold', t_gold_d: 'Your webcam: gold runs down you and covers you. Uses NVIDIA background removal and the depth AI.', t_gold_ok: 'Press the green button to pour again.',
   n_depth: 'Depth (AI)', d_depth: 'How near everything is, from an ordinary video: white is near, black is far. Take Picture from here too, so that both show the same moment.', also_depth: 'depth anything zed kinect map midas', n_liquid: 'Liquid metal', d_liquid: 'Gold or another liquid runs down a person and covers them over time. Connect a cutout; it finds the depth by itself.', also_liquid: 'gold honey melt pour cover fluid simulation chrome mercury paint',
   io_depth: 'Depth', io_picture: 'Picture', f_near: 'White at', f_far: 'Black at', f_steady: 'Steady', f_from: 'Comes from', f_flow: 'Flow speed', f_spread: 'Creeping', f_thickness: 'Thickness', f_body: 'Body shape', f_ripples: 'Ripples', f_light: 'Light', f_follow: 'Follow body', f_restart: 'Start again',
@@ -15,6 +16,7 @@ export const en4 = {
   hello_graph: 'From the Live graph', from_graph_tip: 'Put a node of the Live graph into the first free square.', all_pics: 'All of them', undone: 'Undone', redone: 'Redone',
 };
 export const it4 = {
+  manual: 'Manuale di VJing', manual_tip: 'Manuale di VJing (F1)', host_manual: 'Manuale di Diffuser',
   t_gold: 'Oro liquido', t_gold_d: 'La tua webcam: l’oro ti cola addosso e ti copre. Usa la rimozione sfondo NVIDIA e l’IA della profondità.', t_gold_ok: 'Premi il pulsante verde per versare di nuovo.',
   n_depth: 'Profondità (IA)', d_depth: 'Quanto è vicina ogni cosa, da un video normale: bianco vicino, nero lontano. Prendi anche Immagine da qui, così mostrano lo stesso istante.', n_liquid: 'Metallo liquido', d_liquid: 'Oro o un altro liquido cola su una persona e la copre col tempo. Collega una sagoma ritagliata; la profondità la trova da solo.',
   io_depth: 'Profondità', io_picture: 'Immagine', f_near: 'Bianco a', f_far: 'Nero a', f_steady: 'Stabilità', f_from: 'Arriva da', f_flow: 'Velocità', f_spread: 'Espansione', f_thickness: 'Spessore', f_body: 'Forma del corpo', f_ripples: 'Increspature', f_light: 'Luce', f_follow: 'Segui il corpo', f_restart: 'Ricomincia',

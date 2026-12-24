@@ -9,7 +9,7 @@
   "apps": [
     "diffuser"
   ],
-  "repository": "notomm/kitchen-plugin-diffuser-vjing",
+  "repository": "notomm/diffuser-vjing",
   "min_app_version": "1.0.0-beta.2",
   "languages": [
     "en",
