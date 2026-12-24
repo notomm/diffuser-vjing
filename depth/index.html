@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Tommaso Monaco and the Kitchen Suite contributors
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Depth runs in here. Diffuser's own page doesn't allow WebAssembly, and it shouldn't have to: this small page of the plug-in
+     starts a worker with the AI model, and the plug-in talks to that worker through a message port. Nothing goes online. -->
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self' app: blob:; script-src 'self' app: blob: 'wasm-unsafe-eval'; connect-src 'self' app: blob:">
+<script type="module" src="page.mjs"></script>
