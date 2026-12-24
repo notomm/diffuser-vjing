@@ -1,7 +1,7 @@
 {
   "id": "diffuser-vjing",
   "name": "VJing",
-  "version": "2.3.0",
+  "version": "1.0.0",
   "description": "A VJing workspace for live visuals: a clip launcher with layers, effects and projector mapping, a node graph with live previews and its own 3D viewport, NVIDIA background removal, AI depth and liquid metal, movie / webcam / NDI textures, show timecode and program output. Installs an AI model for depth (Depth Anything V2 Small, about 75 MB with its runtime): it runs only on this computer, and only after you turn it on. Live only: Godot, Unreal and Blender exports keep each mesh's ordinary material and leave the live parts out.",
   "author": "The Kitchen Suite contributors",
   "license": "GPL-3.0-or-later",
