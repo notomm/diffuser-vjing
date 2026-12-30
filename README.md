@@ -18,7 +18,7 @@ A clip launcher, a node graph, projectors and effects that follow the music.
 
 <br>
 
-<img src="docs/img/hero.jpg" alt="The live graph with its 3D viewport">
+<img src="docs/img/preview.webp" alt="VJing: launching clips on the beat, and pinning the picture to a surface">
 
 </div>
 
@@ -33,6 +33,8 @@ A clip launcher, a node graph, projectors and effects that follow the music.
 > 75 MB. It runs only on your computer, sends nothing anywhere, and starts only after you say yes the first time a node needs it.
 
 ## What it does
+
+<img src="docs/img/hero.jpg" alt="The live graph with its 3D viewport">
 
 <table>
 <tr>
