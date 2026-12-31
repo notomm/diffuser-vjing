@@ -100,7 +100,7 @@ Press <kbd>F1</kbd> there for the manual, or hover over any control and choose *
 
 ## For developers
 
-The code is in [`src/`](src).
+The code is in [`plugin/src/`](plugin/src).
 
 | File | For |
 |---|---|
@@ -112,7 +112,7 @@ The code is in [`src/`](src).
 | `output.js`, `screens.js` | Projector output, slices and the Screens page |
 | `nvidia.js`, `depth.js`, `depth/`, `liquid.js` | Background removal, the depth AI and liquid metal |
 | `bridges.js` | The contract for NDI, Spout and Syphon bridges: `window.kitchenVJ.register({…})` |
-| `native/` | The two Windows helper programs with their source. [How to build them](native/build.md). They talk only to Diffuser on this computer (`127.0.0.1`) and are not signed |
+| `native/` | The two Windows helper programs with their source. [How to build them](plugin/native/build.md). They talk only to Diffuser on this computer (`127.0.0.1`) and are not signed |
 | `i18n*.js` | The words, in English and Italian |
 
 - Install the folder with *Preferences ▸ Plug-ins ▸ Install*. Installing copies it, so install again after a change.
@@ -122,7 +122,7 @@ The code is in [`src/`](src).
 ## License
 
 VJing is free software under the [GNU General Public License v3.0 or later](LICENSE).
-Depth Anything V2 Small is Apache 2.0 and ONNX Runtime Web is MIT: see the licence files in [`depth/`](depth).
+Depth Anything V2 Small is Apache 2.0 and ONNX Runtime Web is MIT: see the licence files in [`plugin/depth/`](plugin/depth).
 The helper programs contain no NVIDIA code.
 
 <p align="center"><sub>Made by the Kitchen Suite contributors.</sub></p>
