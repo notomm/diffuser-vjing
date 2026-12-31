@@ -22,6 +22,11 @@ A clip launcher, a node graph, projectors and effects that follow the music.
 
 </div>
 
+## Video
+
+https://github.com/user-attachments/assets/8d807688-3198-496b-8ea4-6278b1b2670a
+
+
 <br>
 
 > [!NOTE]
